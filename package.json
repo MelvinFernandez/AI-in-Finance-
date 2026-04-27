@@ -1,0 +1,31 @@
+{
+  "name": "marketlens-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean:next": "powershell -NoProfile -Command \"if (Test-Path .next) { Remove-Item .next -Recurse -Force }\"",
+    "predev": "powershell -NoProfile -Command \"if (Test-Path .next) { Remove-Item .next -Recurse -Force }\"",
+    "prebuild": "powershell -NoProfile -Command \"if (Test-Path .next) { Remove-Item .next -Recurse -Force }\"",
+    "dev": ".\\.tools\\node-v24.15.0-win-x64\\node.exe .\\node_modules\\next\\dist\\bin\\next dev",
+    "build": ".\\.tools\\node-v24.15.0-win-x64\\node.exe .\\node_modules\\next\\dist\\bin\\next build",
+    "start": ".\\.tools\\node-v24.15.0-win-x64\\node.exe .\\node_modules\\next\\dist\\bin\\next start",
+    "test:analyst": ".\\.tools\\node-v24.15.0-win-x64\\node.exe .\\node_modules\\typescript\\bin\\tsc -p tsconfig.tests.json && .\\.tools\\node-v24.15.0-win-x64\\node.exe .\\.tmp-tests\\tests\\analyst-quality.test.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0",
+    "next": "^14.2.3",
+    "openai": "^6.34.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "yahoo-finance2": "^3.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.4.5"
+  }
+}
